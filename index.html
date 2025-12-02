@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unwindr — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Unwindr logo" class="logo" />
+        <h1>Unwindr</h1>
+      </div>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#signup" class="btn">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h2>Celebrate small wins. Reduce burnout.</h2>
+          <p>This interactive prototype demonstrates logging wins, a live leaderboard, and a prominent reward pool — step through the guided story using <strong>Open Prototype</strong>.</p>
+          <div class="hero-actions">
+            <button id="playPrototype" class="btn">Open Prototype</button>
+            <button id="resetPrototype" class="btn alt">Reset</button>
+          </div>
+        </div>
+        <div class="hero-preview">
+          <img src="assets/logo.png" alt="Unwindr preview" />
+        </div>
+      </div>
+    </section>
+
+    <section id="pool" class="container reward-pool">
+      <h3><strong>Reward Pool (Live)</strong></h3>
+      <div class="pool-inner">
+        <div class="pool-info">
+          <p class="pool-amount" id="poolAmount">$50</p>
+          <p class="pool-desc">Top contributors each month share this pool.</p>
+          <div class="pool-actions">
+            <button id="viewPoolBig" class="btn small">View Distribution</button>
+            <button id="topUpPool" class="btn small alt">Top up +$10</button>
+          </div>
+        </div>
+        <div class="pool-visual" id="poolVisual" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="features" class="container features">
+      <h3>Features (interactive)</h3>
+      <div class="cards-grid">
+        <article class="card" id="card-checkin">
+          <h4>Quick Check-in</h4>
+          <p>Log a small win and get points instantly. Try it in the prototype.</p>
+          <button class="btn small" id="btnLogWin">Log a Win (+10)</button>
+        </article>
+
+        <article class="card" id="card-decompress">
+          <h4>Mini Decompression</h4>
+          <p>Short guided breathing exercise — press to preview it.</p>
+          <button class="btn small" id="btnPlayExercise">Play Exercise</button>
+        </article>
+
+        <article class="card" id="card-rewards">
+          <h4>Rewards & Pool</h4>
+          <p>Points convert into rewards. Use the big pool above to explore distribution and claim simulation.</p>
+          <button class="btn small" id="btnViewPool">Open Pool</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="container how">
+      <h3>How it works</h3>
+      <ol>
+        <li>Sign up and join a group.</li>
+        <li>Log wins and healthy breaks to earn points.</li>
+        <li>Top contributors each month share the reward pool.</li>
+      </ol>
+    </section>
+
+    <section id="leaderboard" class="container leaderboard">
+      <h3>Leaderboard (simulated)</h3>
+      <div class="leaderboard-wrap">
+        <table id="leaderboardTable" class="leaderboard-table" aria-live="polite">
+          <thead><tr><th>Rank</th><th>Name</th><th>Points</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="actions">
+          <button id="simulateWin" class="btn small">Simulate Win (you)</button>
+          <button id="simulateOther" class="btn small alt">Simulate Others</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="signup" class="container signup">
+      <h3>Join the waitlist</h3>
+      <form id="signupForm" autocomplete="off">
+        <label>Full name<input type="text" name="name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Phone (optional)<input type="tel" name="phone" /></label>
+        <button type="submit" class="btn">Sign up</button>
+        <p id="msg" class="msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-hidden="true">
+    <div class="overlay-card">
+      <h3 id="overlayTitle">Title</h3>
+      <p id="overlayText">Text</p>
+      <div class="overlay-controls">
+        <button id="prevStep" class="btn small">Previous</button>
+        <button id="nextStep" class="btn small">Next</button>
+        <button id="closeOverlay" class="btn alt small">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype — Unwindr</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
